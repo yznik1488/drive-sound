@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090a0d">
+<title>DRIVE SOUND</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#090a0d;
+ --panel:#12151b;
+ --gold:#d6ad61;
+ --muted:#777e8a;
+}
+
+body{
+ background:var(--bg);
+ color:#f2f2f2;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,input{font:inherit}
+
+.app{
+ max-width:520px;
+ margin:auto;
+ padding:22px 18px 35px;
+}
+
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:27px;
+}
+
+.logo{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.logo span{color:var(--gold)}
+
+.status{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ color:#9298a2;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+.dot{
+ width:7px;height:7px;
+ background:#64cf8a;
+ border-radius:50%;
+ box-shadow:0 0 10px #64cf8a;
+}
+
+.section-label{
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:2px;
+ font-weight:700;
+ margin-bottom:12px;
+}
+
+.car-scene{
+ position:relative;
+ height:250px;
+ background:
+ radial-gradient(ellipse at 50% 80%,#343944 0%,transparent 60%),
+ linear-gradient(180deg,#151b26,#101218 75%,#0c0e12);
+ border:1px solid #252831;
+ border-radius:19px;
+ overflow:hidden;
+ margin-bottom:20px;
+}
+
+.sky-glow{
+ position:absolute;
+ width:240px;height:100px;
+ left:50%;top:35px;
+ transform:translateX(-50%);
+ background:#546c91;
+ filter:blur(65px);
+ opacity:.12;
+}
+
+.city{
+ position:absolute;
+ bottom:76px;
+ left:0;
+ width:300%;
+ height:120px;
+ opacity:.45;
+ background:
+ linear-gradient(90deg,
+ transparent 0 2%,#303b4e 2% 5%,transparent 5% 7%,
+ #424c60 7% 10%,transparent 10% 14%,
+ #252f40 14% 19%,transparent 19% 23%,
+ #465165 23% 27%,transparent 27% 31%,
+ #313d50 31% 37%,transparent 37% 42%);
+ background-size:330px 100%;
+ animation:cityMove 8s linear infinite;
+ animation-play-state:paused;
+}
+
+@keyframes cityMove{
+ from{transform:translateX(0)}
+ to{transform:translateX(-330px)}
+}
+
+.road{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:55px;
+ background:linear-gradient(#292d35,#14171d);
+ border-top:2px solid #555963;
+}
+
+.road-line{
+ position:absolute;
+ top:25px;
+ width:300%;
+ height:3px;
+ background:repeating-linear-gradient(
+ 90deg,#d2d3d5 0 55px,transparent 55px 130px);
+ opacity:.5;
+ animation:roadMove .5s linear infinite;
+ animation-play-state:paused;
+}
+
+@keyframes roadMove{
+ from{transform:translateX(0)}
+ to{transform:translateX(-130px)}
+}
+
+.car-wrap{
+ position:absolute;
+ left:50%;
+ bottom:34px;
+ width:94%;
+ max-width:440px;
+ transform:translateX(-50%);
+}
+
+.car-svg{
+ width:100%;
+ overflow:visible;
+ filter:drop-shadow(0 10px 12px #0009);
+ transition:filter .3s;
+}
+
+.car-bounce{
+ animation:carBounce .7s ease-in-out infinite;
+ animation-play-state:paused;
+}
+
+@keyframes carBounce{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(2px)}
+}
+
+.wheel{
+ transform-box:fill-box;
+ transform-origin:center;
+ animation:wheelSpin .2s linear infinite;
+ animation-play-state:paused;
+}
+
+@keyframes wheelSpin{
+ to{transform:rotate(360deg)}
+}
+
+.scene-info{
+ position:absolute;
+ left:14px;top:14px;
+ color:#9298a2;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.scene-speed{
+ position:absolute;
+ right:15px;top:12px;
+ text-align:right;
+}
+
+.scene-speed strong{
+ display:block;
+ font-size:21px;
+ color:var(--gold);
+}
+
+.scene-speed span{
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.headlight{filter:drop-shadow(0 0 9px #f7d99b)}
+.tail-light{filter:drop-shadow(0 0 7px #f23e3e)}
+
+.window-glass{
+ transition:transform .12s linear;
+}
+
+.panel{
+ background:var(--panel);
+ border:1px solid #252831;
+ border-radius:17px;
+ padding:17px;
+ margin-bottom:15px;
+}
+
+.track-top{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.album{
+ width:53px;height:53px;
+ flex-shrink:0;
+ border-radius:11px;
+ background:linear-gradient(135deg,#49402d,#111);
+ display:grid;
+ place-items:center;
+ font-size:23px;
+}
+
+.track-info{flex:1;min-width:0}
+
+.track-info strong{
+ font-size:13px;
+ display:block;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+}
+
+.track-info span{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+
+.upload-btn{
+ border:1px solid #49402e;
+ color:var(--gold);
+ background:#211d16;
+ border-radius:9px;
+ padding:10px;
+ font-size:10px;
+ cursor:pointer;
+}
+
+input[type=file]{display:none}
+
+.progress{margin-top:18px}
+
+input[type=range]{
+ width:100%;
+ accent-color:var(--gold);
+ cursor:pointer;
+}
+
+.range{
+ appearance:none;
+ height:4px;
+ background:#333741;
+ border-radius:5px;
+ outline:none;
+}
+
+.range::-webkit-slider-thumb{
+ appearance:none;
+ width:16px;height:16px;
+ background:var(--gold);
+ border:3px solid #27231b;
+ border-radius:50%;
+ box-shadow:0 0 0 1px var(--gold);
+}
+
+.range::-moz-range-thumb{
+ width:12px;height:12px;
+ background:var(--gold);
+ border:2px solid #27231b;
+ border-radius:50%;
+}
+
+.time-row{
+ display:flex;
+ justify-content:space-between;
+ color:#737985;
+ font-size:9px;
+ margin-top:6px;
+}
+
+.player-controls{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:24px;
+ margin-top:14px;
+}
+
+.play-btn{
+ width:51px;height:51px;
+ border:none;
+ border-radius:50%;
+ background:var(--gold);
+ color:#111;
+ font-size:20px;
+ cursor:pointer;
+}
+
+.small-btn{
+ border:none;
+ background:transparent;
+ color:#9298a3;
+ font-size:18px;
+ cursor:pointer;
+}
+
+.control-heading{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:20px;
+}
+
+.control-heading strong{
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+.control-heading span{
+ color:var(--gold);
+ font-size:10px;
+}
+
+.slider-block{margin-bottom:23px}
+.slider-block:last-child{margin-bottom:2px}
+
+.slider-top{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:11px;
+}
+
+.slider-title{
+ font-size:11px;
+ color:#d6d8dd;
+ letter-spacing:.6px;
+}
+
+.slider-value{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:700;
+}
+
+.slider-hints{
+ display:flex;
+ justify-content:space-between;
+ color:#666d79;
+ font-size:9px;
+ margin-top:7px;
+}
+
+.sound-status{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:#8e949e;
+ font-size:10px;
+}
+
+.equalizer{
+ display:flex;
+ align-items:center;
+ gap:3px;
+ height:17px;
+}
+
+.equalizer i{
+ display:block;
+ width:3px;height:6px;
+ border-radius:3px;
+ background:var(--gold);
+}
+
+.equalizer.active i{
+ animation:eq .5s ease-in-out infinite alternate;
+}
+
+.equalizer i:nth-child(2){animation-delay:.15s}
+.equalizer i:nth-child(3){animation-delay:.3s}
+.equalizer i:nth-child(4){animation-delay:.1s}
+.equalizer i:nth-child(5){animation-delay:.25s}
+
+@keyframes eq{
+ to{height:16px}
+}
+
+.footer{
+ text-align:center;
+ color:#525762;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:23px;
+}
+
+@media(max-width:360px){
+ .app{padding:17px 12px 25px}
+ .car-scene{height:220px}
+ .panel{padding:14px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+ <div class="logo">DRIVE <span>SOUND</span></div>
+ <div class="status">
+  <div class="dot"></div>SYSTEM ONLINE
+ </div>
+</header>
+
+<div class="section-label">YOUR CAR / LIVE VIEW</div>
+
+<section class="car-scene">
+ <div class="sky-glow"></div>
+ <div class="city" id="city"></div>
+
+ <div class="scene-info">NIGHT DRIVE · 01</div>
+
+ <div class="scene-speed">
+  <strong id="sceneSpeed">120</strong>
+  <span>KM/H</span>
+ </div>
+
+ <div class="car-wrap">
+  <svg class="car-svg" id="carSvg" viewBox="0 0 420 155"
+       xmlns="http://www.w3.org/2000/svg">
+
+   <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#656a73"/>
+     <stop offset=".25" stop-color="#292e36"/>
+     <stop offset=".7" stop-color="#101319"/>
+     <stop offset="1" stop-color="#444952"/>
+    </linearGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#a0b7c9"/>
+     <stop offset="1" stop-color="#243443"/>
+    </linearGradient>
+
+    <radialGradient id="rim">
+     <stop offset="0" stop-color="#8d929a"/>
+     <stop offset=".3" stop-color="#242831"/>
+     <stop offset=".8" stop-color="#626873"/>
+     <stop offset="1" stop-color="#171a20"/>
+    </radialGradient>
+
+    <!-- Actual window openings -->
+    <clipPath id="windowClip">
+     <path d="M112 60 L151 22 Q159 17 174 17
+       L253 19 Q267 19 277 32 L305 61 Z"/>
+    </clipPath>
+   </defs>
+
+   <ellipse cx="211" cy="125" rx="184" ry="17"
+    fill="#000" opacity=".7"/>
+
+   <!-- Car body -->
+   <path d="M25 102 Q34 82 75 74 L108 61
+    L148 22 Q157 14 176 14 L256 16
+    Q272 17 285 34 L310 63 L365 75
+    Q387 81 396 100 L401 116
+    Q400 126 386 127 L34 127
+    Q19 126 20 115 Z"
+    fill="url(#body)" stroke="#858a92" stroke-width="1.5"/>
+
+   <!-- Roof -->
+   <path d="M112 61 L151 22 Q159 17 174 17
+    L253 19 Q267 19 277 32 L305 61 Z"
+    fill="#10151d" stroke="#707984" stroke-width="2"/>
+
+   <!-- Dark interior behind the glass -->
+   <g clip-path="url(#windowClip)">
+    <rect x="110" y="15" width="200" height="55"
+     fill="#080d13"/>
+
+    <!-- Rear glass pane -->
+    <g id="windowPaneBack" class="window-glass">
+     <path d="M115 58 L153 23 L196 23 L196 58 Z"
+      fill="url(#glass)" stroke="#bac5ce" stroke-width="1"/>
+     <path d="M124 53 L153 27 L169 27 L145 53"
+      fill="#fff" opacity=".12"/>
+    </g>
+
+    <!-- Front glass pane -->
+    <g id="windowPaneFront" class="window-glass">
+     <path d="M201 23 L252 24 Q264 24 273 36
+      L296 58 L201 58 Z"
+      fill="url(#glass)" stroke="#bac5ce" stroke-width="1"/>
+     <path d="M213 26 L240 27 L273 57"
+      stroke="#fff" stroke-width="2" opacity=".15"
+      fill="none"/>
+    </g>
+   </g>
+
+   <!-- Window frames stay in place -->
+   <path d="M112 60 L151 22 Q159 17 174 17
+    L253 19 Q267 19 277 32 L305 61"
+    fill="none" stroke="#89929c" stroke-width="2"/>
+
+   <path d="M201 20 L201 61"
+    stroke="#707984" stroke-width="3"/>
+
+   <!-- Door and body details -->
+   <path d="M28 103 Q200 94 392 103"
+    stroke="#9299a3" stroke-width="1" opacity=".4"
+    fill="none"/>
+
+   <path d="M201 62 L201 96"
+    stroke="#717783" stroke-width="1"/>
+
+   <path d="M310 65 L307 97"
+    stroke="#717783" stroke-width="1" opacity=".5"/>
+
+   <rect x="244" y="77" width="17" height="3"
+    rx="1.5" fill="#999" opacity=".7"/>
+
+   <path d="M299 62 L316 64 L322 70 L302 72 Z"
+    fill="#202630" stroke="#89909b" stroke-width="1"/>
+
+   <path class="headlight"
+    d="M375 84 Q391 83 399 96 L380 101 L367 95 Z"
+    fill="#fff1ce"/>
+
+   <path class="tail-light"
+    d="M24 87 L37 89 L35 106 L21 105 Z"
+    fill="#f34141"/>
+
+   <!-- Wheels -->
+   <g class="wheel" id="rearWheel">
+    <circle cx="105" cy="112" r="28" fill="#08090c"/>
+    <circle cx="105" cy="112" r="21" fill="url(#rim)"
+     stroke="#777d86" stroke-width="2"/>
+    <circle cx="105" cy="112" r="6" fill="#a2a8b0"/>
+    <g stroke="#c1c6cd" stroke-width="3">
+     <path d="M105 92 V106 M105 118 V132"/>
+     <path d="M85 112 H99 M111 112 H125"/>
+     <path d="M91 98 L100 107 M110 117 L119 126"/>
+     <path d="M119 98 L110 107 M100 117 L91 126"/>
+    </g>
+    <circle cx="105" cy="112" r="3" fill="#222"/>
+   </g>
+
+   <g class="wheel" id="frontWheel">
+    <circle cx="328" cy="112" r="28" fill="#08090c"/>
+    <circle cx="328" cy="112" r="21" fill="url(#rim)"
+     stroke="#777d86" stroke-width="2"/>
+    <circle cx="328" cy="112" r="6" fill="#a2a8b0"/>
+    <g stroke="#c1c6cd" stroke-width="3">
+     <path d="M328 92 V106 M328 118 V132"/>
+     <path d="M308 112 H322 M334 112 H348"/>
+     <path d="M314 98 L323 107 M333 117 L342 126"/>
+     <path d="M342 98 L333 107 M323 117 L314 126"/>
+    </g>
+    <circle cx="328" cy="112" r="3" fill="#222"/>
+   </g>
+
+   <path d="M379 112 Q397 109 401 116 L399 123 L377 124 Z"
+    fill="#11151b" stroke="#777" stroke-width="1"/>
+
+  </svg>
+ </div>
+
+ <div class="road">
+  <div class="road-line" id="roadLine"></div>
+ </div>
+</section>
+
+<div class="section-label">NOW PLAYING</div>
+
+<section class="panel">
+
+ <div class="track-top">
+  <div class="album">♫</div>
+
+  <div class="track-info">
+   <strong id="trackName">No track selected</strong>
+   <span id="trackArtist">Upload your music</span>
+  </div>
+
+  <label class="upload-btn" for="audioFile">+ UPLOAD</label>
+  <input type="file" id="audioFile" accept="audio/*">
+ </div>
+
+ <div class="progress">
+  <input type="range" id="progress" class="range"
+   min="0" max="100" value="0" step=".1">
+  <div class="time-row">
+   <span id="currentTime">0:00</span>
+   <span id="duration">0:00</span>
+  </div>
+ </div>
+
+ <div class="player-controls">
+  <button class="small-btn" id="restartBtn">↺</button>
+  <button class="play-btn" id="playBtn">▶</button>
+  <button class="small-btn" id="stopBtn">■</button>
+ </div>
+
+ <audio id="audio" preload="metadata"></audio>
+</section>
+
+<div class="section-label">VEHICLE CONTROLS</div>
+
+<section class="panel">
+
+ <div class="control-heading">
+  <strong>CAR SETTINGS</strong>
+  <span>LIVE CONTROL</span>
+ </div>
+
+ <div class="slider-block">
+  <div class="slider-top">
+   <span class="slider-title">WINDOWS OPEN</span>
+   <span class="slider-value" id="windowsValue">0%</span>
+  </div>
+  <input class="range" type="range" id="windows"
+   min="0" max="100" value="0">
+  <div class="slider-hints">
+   <span>CLOSED</span><span>OPEN</span>
+  </div>
+ </div>
+
+ <div class="slider-block">
+  <div class="slider-top">
+   <span class="slider-title">VEHICLE SPEED</span>
+   <span class="slider-value" id="speedValue">120 KM/H</span>
+  </div>
+  <input class="range" type="range" id="speed"
+   min="0" max="240" value="120">
+  <div class="slider-hints">
+   <span>0 KM/H</span><span>240 KM/H</span>
+  </div>
+ </div>
+
+ <div class="slider-block">
+  <div class="slider-top">
+   <span class="slider-title">BASS LEVEL</span>
+   <span class="slider-value" id="bassValue">50%</span>
+  </div>
+  <input class="range" type="range" id="bass"
+   min="0" max="100" value="50">
+  <div class="slider-hints">
+   <span>LOW</span><span>HIGH</span>
+  </div>
+ </div>
+
+ <div class="slider-block">
+  <div class="slider-top">
+   <span class="slider-title">CAR CONDITION</span>
+   <span class="slider-value" id="conditionValue">100%</span>
+  </div>
+  <input class="range" type="range" id="condition"
+   min="0" max="100" value="100">
+  <div class="slider-hints">
+   <span>POOR</span><span>PERFECT</span>
+  </div>
+ </div>
+
+</section>
+
+<section class="panel">
+ <div class="sound-status">
+  <div class="equalizer" id="equalizer">
+   <i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <span id="soundStatus">WAITING FOR MUSIC</span>
+ </div>
+</section>
+
+<footer class="footer">
+ DRIVE SOUND · EXPERIENCE THE ROAD
+</footer>
+
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const fileInput = document.getElementById("audioFile");
+
+let audioContext = null;
+let sourceNode = null;
+let masterGain = null;
+let bassFilter = null;
+let clarityFilter = null;
+let windGain = null;
+let rattleGain = null;
+let audioReady = false;
+let currentURL = null;
+
+const $ = id => document.getElementById(id);
+
+function formatTime(seconds){
+ if(!Number.isFinite(seconds)) return "0:00";
+ const m = Math.floor(seconds/60);
+ const s = Math.floor(seconds%60);
+ return m+":"+String(s).padStart(2,"0");
+}
+
+// AUDIO ENGINE
+
+function setupAudio(){
+ if(audioReady) return;
+
+ const AudioClass =
+  window.AudioContext || window.webkitAudioContext;
+
+ if(!AudioClass){
+  $("soundStatus").textContent="AUDIO NOT SUPPORTED";
+  return;
+ }
+
+ audioContext=new AudioClass();
+
+ sourceNode=audioContext.createMediaElementSource(audio);
+
+ masterGain=audioContext.createGain();
+
+ bassFilter=audioContext.createBiquadFilter();
+ bassFilter.type="lowshelf";
+ bassFilter.frequency.value=120;
+
+ clarityFilter=audioContext.createBiquadFilter();
+ clarityFilter.type="highshelf";
+ clarityFilter.frequency.value=3500;
+
+ // Music chain
+ sourceNode.connect(bassFilter);
+ bassFilter.connect(clarityFilter);
+ clarityFilter.connect(masterGain);
+
+ // Wind noise
+ const noiseBuffer=createNoiseBuffer();
+
+ const windSource=audioContext.createBufferSource();
+ windSource.buffer=noiseBuffer;
+ windSource.loop=true;
+
+ const windFilter=audioContext.createBiquadFilter();
+ windFilter.type="lowpass";
+ windFilter.frequency.value=900;
+
+ windGain=audioContext.createGain();
+ windGain.gain.value=0;
+
+ windSource.connect(windFilter);
+ windFilter.connect(windGain);
+ windGain.connect(masterGain);
+ windSource.start();
+
+ // Car vibration / rattle
+ const rattleSource=audioContext.createBufferSource();
+ rattleSource.buffer=noiseBuffer;
+ rattleSource.loop=true;
+
+ const rattleFilter=audioContext.createBiquadFilter();
+ rattleFilter.type="bandpass";
+ rattleFilter.frequency.value=850;
+ rattleFilter.Q.value=1.2;
+
+ rattleGain=audioContext.createGain();
+ rattleGain.gain.value=0;
+
+ rattleSource.connect(rattleFilter);
+ rattleFilter.connect(rattleGain);
+ rattleGain.connect(masterGain);
+ rattleSource.start();
+
+ masterGain.connect(audioContext.destination);
+
+ audioReady=true;
+ updateSound();
+}
+
+function createNoiseBuffer(){
+ const length=audioContext.sampleRate*2;
+ const buffer=audioContext.createBuffer(
+  1,length,audioContext.sampleRate
+ );
+ const data=buffer.getChannelData(0);
+
+ for(let i=0;i<length;i++){
+  data[i]=Math.random()*2-1;
+ }
+
+ return buffer;
+}
+
+function updateSound(){
+ if(!audioReady) return;
+
+ const windows=Number($("windows").value);
+ const speed=Number($("speed").value);
+ const bass=Number($("bass").value);
+ const condition=Number($("condition").value);
+
+ const now=audioContext.currentTime;
+
+ // Window volume
+ const windowVolume=0.16+(windows/100)*0.84;
+
+ masterGain.gain.setTargetAtTime(
+  windowVolume,now,0.07
+ );
+
+ // Bass adjustment
+ const bassDb=(bass-50)*0.24;
+
+ bassFilter.gain.setTargetAtTime(
+  bassDb,now,0.08
+ );
+
+ // Wind increases with speed and open windows
+ const windLevel=
+  Math.pow(speed/240,1.35)*
+  Math.pow(windows/100,0.8)*0.14;
+
+ windGain.gain.setTargetAtTime(
+  windLevel,now,0.12
+ );
+
+ // Bad condition = muffled sound
+ const muffling=-((100-condition)/100)*8;
+
+ clarityFilter.gain.setTargetAtTime(
+  muffling,now,0.12
+ );
+
+ // Mechanical rattle becomes stronger
+ const damage=1-condition/100;
+ const rattleLevel=damage*damage*0.085;
+
+ rattleGain.gain.setTargetAtTime(
+  rattleLevel,now,0.12
+ );
+
+ // Mechanical vibration gets more noticeable at speed
+ rattleGain.gain.setTargetAtTime(
+  rattleLevel*(0.5+speed/240),now,0.12
+ );
+}
+
+// FILE UPLOAD
+
+fileInput.addEventListener("change",()=>{
+ const file=fileInput.files[0];
+ if(!file) return;
+
+ if(!file.type.startsWith("audio/")){
+  alert("Please select an audio file.");
+  return;
+ }
+
+ if(currentURL) URL.revokeObjectURL(currentURL);
+
+ currentURL=URL.createObjectURL(file);
+
+ audio.pause();
+ audio.src=currentURL;
+ audio.load();
+
+ $("trackName").textContent=file.name;
+ $("trackArtist").textContent="LOCAL AUDIO FILE";
+
+ $("playBtn").textContent="▶";
+ $("soundStatus").textContent="TRACK LOADED";
+ $("progress").value=0;
+ $("currentTime").textContent="0:00";
+});
+
+// PLAY / PAUSE
+
+$("playBtn").addEventListener("click",async()=>{
+ if(!audio.src){
+  $("soundStatus").textContent="UPLOAD A TRACK FIRST";
+  return;
+ }
+
+ setupAudio();
+ if(!audioReady) return;
+
+ if(audioContext.state==="suspended"){
+  await audioContext.resume();
+ }
+
+ if(audio.paused){
+  try{
+   await audio.play();
+   $("playBtn").textContent="Ⅱ";
+   $("equalizer").classList.add("active");
+   $("soundStatus").textContent="PLAYING";
+  }catch(e){
+   $("soundStatus").textContent="PLAYBACK ERROR";
+  }
+ }else{
+  audio.pause();
+  $("playBtn").textContent="▶";
+  $("equalizer").classList.remove("active");
+  $("soundStatus").textContent="PAUSED";
+ }
+});
+
+// STOP / RESTART
+
+$("stopBtn").addEventListener("click",()=>{
+ audio.pause();
+ audio.currentTime=0;
+ $("playBtn").textContent="▶";
+ $("equalizer").classList.remove("active");
+ $("soundStatus").textContent="STOPPED";
+});
+
+$("restartBtn").addEventListener("click",()=>{
+ if(audio.src) audio.currentTime=0;
+});
+
+// PROGRESS
+
+audio.addEventListener("timeupdate",()=>{
+ if(!audio.duration) return;
+
+ $("progress").value=
+  audio.currentTime/audio.duration*100;
+
+ $("currentTime").textContent=
+  formatTime(audio.currentTime);
+});
+
+audio.addEventListener("loadedmetadata",()=>{
+ $("duration").textContent=formatTime(audio.duration);
+});
+
+$("progress").addEventListener("input",()=>{
+ if(audio.duration){
+  audio.currentTime=
+   $("progress").value/100*audio.duration;
+ }
+});
+
+audio.addEventListener("ended",()=>{
+ $("playBtn").textContent="▶";
+ $("equalizer").classList.remove("active");
+ $("soundStatus").textContent="TRACK FINISHED";
+});
+
+// WINDOWS
+
+function updateWindows(){
+ const value=Number($("windows").value);
+
+ $("windowsValue").textContent=value+"%";
+
+ // Glass slides DOWN inside the actual window opening.
+ // The window clip reveals the dark cabin behind it.
+ const movement=value*0.36;
+
+ $("windowPaneFront").style.transform=
+  `translateY(${movement}px)`;
+
+ $("windowPaneBack").style.transform=
+  `translateY(${movement}px)`;
+
+ updateSound();
+}
+
+// SPEED
+
+function updateSpeed(){
+ const speed=Number($("speed").value);
+ const ratio=speed/240;
+
+ $("speedValue").textContent=speed+" KM/H";
+ $("sceneSpeed").textContent=speed;
+
+ // Zero speed = stationary wheels.
+ const wheels=document.querySelectorAll(".wheel");
+
+ wheels.forEach(wheel=>{
+  if(speed===0){
+   wheel.style.animationPlayState="paused";
+  }else{
+   wheel.style.animationPlayState="running";
+   wheel.style.animationDuration=
+    Math.max(0.055,0.8/(speed/22+0.5))+"s";
+  }
+ });
+
+ // Road speed accelerates much more noticeably.
+ const roadDuration=
+  1.5/(1+Math.pow(speed/35,1.45));
+
+ $("roadLine").style.animationDuration=
+  roadDuration+"s";
+
+ $("roadLine").style.animationPlayState=
+  speed===0?"paused":"running";
+
+ // Distant city movement.
+ const cityDuration=
+  5.5/(1+speed/32);
+
+ $("city").style.animationDuration=
+  cityDuration+"s";
+
+ $("city").style.animationPlayState=
+  speed===0?"paused":"running";
+
+ // Car vibration increases slightly at speed.
+ const car=$("carSvg");
+
+ if(speed===0){
+  car.classList.remove("car-bounce");
+ }else{
+  car.classList.add("car-bounce");
+  car.style.animationDuration=
+   Math.max(0.25,1.2-speed/300)+"s";
+ }
+
+ updateSound();
+}
+
+// BASS
+
+function updateBass(){
+ const value=Number($("bass").value);
+ $("bassValue").textContent=value+"%";
+ updateSound();
+}
+
+// CONDITION
+
+function updateCondition(){
+ const value=Number($("condition").value);
+ const damage=1-value/100;
+
+ $("conditionValue").textContent=value+"%";
+
+ // Visual vibration increases with wear.
+ const car=$("carSvg");
+
+ if(damage>0.02){
+  car.style.filter=
+   `drop-shadow(0 10px 12px #0009)`;
+  car.style.transform=
+   `translateY(${damage*1.4}px)`;
+ }else{
+  car.style.transform="translateY(0)";
+ }
+
+ updateSound();
+}
+
+// CONNECT SLIDERS
+
+$("windows").addEventListener("input",updateWindows);
+$("speed").addEventListener("input",updateSpeed);
+$("bass").addEventListener("input",updateBass);
+$("condition").addEventListener("input",updateCondition);
+
+// INITIALIZE
+
+updateWindows();
+updateSpeed();
+updateBass();
+updateCondition();
+
+</script>
+</body>
+</html>
